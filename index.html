@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="es">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#718879"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,6 +45,15 @@ body{background:#f7f5ef;color:#263630;font-size:16px;line-height:1.45}
 
 </style>
 </head>
+ 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+ 
 <body>
 <div class="app">
 <header class="top"><div class="brand"><div class="logo">🛒</div><div><h1>ShopFamily</h1><p>La compra, más fácil en familia</p></div></div><div class="family">🏡 Nuestra familia</div></header>
