@@ -1,4 +1,3 @@
-
 const CACHE_NAME = "shopfamily-v2";
 
 const FILES = [
@@ -44,8 +43,10 @@ self.addEventListener("fetch", event => {
           cache: "no-store"
         });
 
-        const cache = await caches.open(CACHE_NAME);
-        cache.put("./index.html", response.clone());
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put("./index.html", response.clone());
+        }
 
         return response;
       } catch (error) {
